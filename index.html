@@ -1,37 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
 
 <head>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    
+  <meta name="description" content="Calculadora de tasa de interés simple y compuesto.">
+  <title>Interest Rate Calculator</title>
+  <link rel="icon" href="./assets/ico/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="./assets/css/styles.css">
 </head>
 
 <body>
-    <script src="script.js"></script>
-    <div class="container">
-        Interest Rate Calculator
-        <div class="input-wrapper">
-            <div class="wrapper">
-                <label for="principal">Principal Amount</label>
-                <input type="number" id="principal" value="1000" />
-            </div>
-        </div>
-        <div class="input-wrapper">
-            <div class="wrapper">
-                <label for="rate">Rate (%)</label>
-                <input type="number" id="rate" value="5" />
-            </div>
-        </div>
-        <div class="input-wrapper">
-            <div class="wrapper">
-                <label for="time">Time (Years)</label>
-                <input type="number" id="time" value="1" />
-            </div>
-        </div>
-        <button id="calculate-btn" onclick="calculate()">Calculate</button>
-        <div id="result"></div>
-    </div>
+  <h1>Interest Rate Calculator</h1>
+  <main class="calculadora">
+    <p class="intro">Ingresa los datos de tu préstamo o inversión y compara el resultado.</p>
+    <form id="formulario" novalidate>
+      <label for="principal">Capital inicial ($)</label>
+      <input id="principal" type="number" min="0" step="any" placeholder="10000" required>
+
+      <label for="rate">Tasa de interés anual (%)</label>
+      <input id="rate" type="number" min="0" step="any" placeholder="5" required>
+
+      <label for="time">Plazo (años)</label>
+      <input id="time" type="number" min="0" step="any" placeholder="3" required>
+
+      <label for="tipo">Tipo de interés</label>
+      <select id="tipo">
+        <option value="compuesto">Compuesto (anual)</option>
+        <option value="simple">Simple</option>
+      </select>
+
+      <button type="submit">Calcular</button>
+    </form>
+
+    <p id="mensaje" role="alert" class="mensaje"></p>
+
+    <section id="resultado" class="resultado" hidden aria-live="polite">
+      <h2>Resultado</h2>
+      <dl>
+        <dt>Interés ganado</dt>
+        <dd id="interes">$0.00</dd>
+        <dt>Monto final</dt>
+        <dd id="monto">$0.00</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 
 </html>
