@@ -3,8 +3,9 @@ const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 
 module.exports = {
-  mode: 'production',
-  entry: ['./styles.css', './script.js'],
+  mode: 'development',
+  devtool: 'source-map',
+  entry: ['./style.css', './script.js'],
   output: {
     filename: 'main.js',
     path: path.resolve(__dirname, 'dist'),

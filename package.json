@@ -4,7 +4,7 @@
   "description": "Interest Rate Calculator",
   "main": "script.js",
   "scripts": {
-    "test": "jasmine",
+    "test": "npm test",
     "build": "webpack"
   },
   "license": "ISC",
